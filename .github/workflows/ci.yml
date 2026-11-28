@@ -14,7 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Ubuntu image
+            - name: Run automated tests
+        run: bash tests/test_app.sh
+
+        - name: Build Ubuntu image
         run: docker build -t dockerfile-practice:ubuntu -f Dockerfile .
 
       - name: Build Nginx image
